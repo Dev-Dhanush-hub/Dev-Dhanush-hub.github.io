@@ -8,7 +8,7 @@
          python tools/optimize-images.py
        then reference them by key, e.g.  photo: "personal/profile".
        Anything not found in assets/media.js is skipped automatically.
-     • Every fact here is verifiable from GitHub. Keep it that way.
+     • Sources: GitHub repos + resume (assets/resume.pdf). Keep it factual.
 
    Content model adapted from portfolio-starter-kit by Christian Y. Wu
    (MIT) — see LICENSE.
@@ -25,48 +25,54 @@ const SITE = {
   links: {
     github: "https://github.com/Dev-Dhanush-hub",
     linkedin: "https://www.linkedin.com/in/dhanush-srinivas-2391b9325/",
-    email: "dxs2331@mavs.uta.edu",
-    // Set to "assets/resume.pdf" once you add the file. While null, the
-    // Resume buttons point visitors to LinkedIn instead (no broken link).
-    resume: null,
+    email: "contactdhanushsrinivas@gmail.com",
+    resume: "assets/resume.pdf", // set to null to fall back to LinkedIn
   },
 
   hero: {
-    kicker: "M.S. Computer Science · UT Arlington",
-    // Rendered as three lines; the <em> word gets the accent colour.
-    headline: ["Software that", "<em>sees</em>, learns", "& agrees."],
+    kicker: "Data Engineer · M.S. Computer Science, UT Arlington",
+    // Rendered as one line; the <em> word gets the accent colour.
+    headline: ["Raw signal in.", "<em>Clean data</em> out."],
     summary:
-      "I build computer-vision pipelines, deep-learning models and distributed systems — and lately, desktop tools for medical spectroscopy data. I like problems where the math has to survive contact with real data.",
+      "I design and own production data pipelines end to end — binary ingestion, schema design, transformation, automated quality checks and analysis-ready outputs. Background in ML engineering at NVIDIA, computer vision and distributed systems.",
     photo: "personal/profile", // used if present in assets/media.js
+    status: [
+      ["Role", "Data Engineer"],
+      ["Lab", "UTA CIRC · 3T MRI"],
+      ["Degree", "M.S. CS '26 · 3.9"],
+      ["Projects", "@projects", "hl"], // "@projects" / "@tools" = live counts
+      ["Tech stack", "@tools", "hl"],
+    ],
   },
 
   about: {
     photo: "personal/graduation",
     photoAlt: "Dhanush holding a University of Texas at Arlington diploma cover outdoors on a sunny day",
+    photoCaption: "UT Arlington · M.S. Computer Science, 2026",
     paragraphs: [
-      "I'm a Computer Science master's student at the University of Texas at Arlington, focused on AI, machine learning and computer vision.",
-      "Most of what I build sits where algorithms meet messy inputs: recovering 3D geometry from two flat photographs, training residual networks from scratch, keeping a cluster of nodes in agreement when one of them drops out, or flagging the bad acquisitions in an MR spectroscopy series before they skew an average.",
-      "Away from the keyboard I'm the same person with different instruments — watching launches and orbital mechanics, following rally and Japanese car culture, playing basketball, running, and lifting. All of it rewards the same thing I try to bring to engineering: measure honestly, iterate, and show up again tomorrow.",
+      "I'm a data engineer with an M.S. in Computer Science from the University of Texas at Arlington, where I now build clinical imaging data pipelines in Dr. Nelson's lab at UTA CIRC.",
+      "My day-to-day is turning proprietary, messy inputs into data people can trust: decoding raw Siemens MR spectroscopy files byte by byte, standardising the signals, checking quality automatically for every subject, and shipping structured outputs that downstream analysis can rely on. Before that I optimised GPU inference pipelines as an ML engineering intern at NVIDIA, and built APIs and full-stack apps as an intern at Oasis Infobyte and GrowthScribe.",
+      "Away from the keyboard I'm the same person with different instruments — following launches and orbital mechanics, rally and Japanese car culture, playing basketball, running and lifting. All of it rewards the same thing I try to bring to engineering: measure honestly, iterate, and show up again tomorrow.",
     ],
     facts: [
+      ["Now", "Data Engineer, UTA CIRC"],
       ["Based", "Arlington, TX"],
-      ["Program", "M.S. Computer Science, UTA"],
-      ["Focus", "AI · ML · Computer Vision"],
-      ["Also into", "Distributed systems, scientific tooling"],
+      ["M.S. Computer Science", "UT Arlington · 2026 · GPA 3.9"],
+      ["B.Tech. Computer Science", "VIT-AP · 2024"],
     ],
   },
 
   /* ---------------------------------------------------------------
-     PROJECTS — curated from github.com/Dev-Dhanush-hub.
-     category: one of the keys in projectFilters below.
+     PROJECTS — curated from github.com/Dev-Dhanush-hub (+ resume).
+     category: keys from projectFilters. repo: null if code isn't public.
      image: a key from assets/media.js (optional).
      --------------------------------------------------------------- */
   projectFilters: [
     ["all", "All"],
+    ["data", "Data"],
     ["ml", "AI / ML"],
     ["vision", "Computer Vision"],
     ["systems", "Systems"],
-    ["software", "Software"],
   ],
 
   projects: [
@@ -75,7 +81,7 @@ const SITE = {
       title: "SpecView",
       subtitle: "MR spectroscopy average inspector",
       featured: true,
-      categories: ["software"],
+      categories: ["data"],
       year: "2026",
       status: "Active",
       role: "Solo",
@@ -99,9 +105,9 @@ const SITE = {
     {
       id: "stereo",
       title: "3D Reconstruction from Stereo Vision",
-      subtitle: "CSE 6367 · Computer Vision final project",
+      subtitle: "CSE 6367 · Computer Vision research pipeline",
       featured: true,
-      categories: ["vision"],
+      categories: ["vision", "data"],
       year: "2025",
       status: "Completed",
       role: "Author",
@@ -151,6 +157,31 @@ const SITE = {
       visual: "nodes",
     },
     {
+      id: "sublet",
+      title: "Sublet Surfers",
+      subtitle: "Rental price analytics",
+      featured: false,
+      categories: ["data", "ml"],
+      year: "",
+      status: "Completed",
+      role: "Data pipeline",
+      summary:
+        "A data pipeline over 5K+ rental listings with feature scaling, NLP features and location clustering, serving price predictions through a Flask API and dashboards on AWS EC2.",
+      why:
+        "Turns noisy, free-text listing data into consistent features and usable price estimates for renters.",
+      highlights: [
+        "Ingestion and cleaning of 5K+ listings with Pandas",
+        "NLP features from listing text plus location clustering",
+        "scikit-learn models behind a Flask prediction API",
+        "Dashboards and API deployed on AWS EC2",
+      ],
+      stack: ["Python", "Pandas", "scikit-learn", "Flask", "AWS EC2"],
+      repo: null,
+      demo: null,
+      image: null,
+      visual: "scatter",
+    },
+    {
       id: "pixie",
       title: "Pixie — ResNet18 on CIFAR-10",
       subtitle: "Residual network vs. CNN baseline",
@@ -175,6 +206,31 @@ const SITE = {
       image: "projects/pixie-training-log",
       imageAlt: "Terminal training log showing epoch, loss and accuracy values for the ResNet18 model",
       imageFit: "top", // "top" anchors tall screenshots; "contain" shows the whole image
+    },
+    {
+      id: "docaid",
+      title: "Doc-Aid",
+      subtitle: "Medical recommender system",
+      featured: false,
+      categories: ["ml", "data"],
+      year: "",
+      status: "Completed",
+      role: "ML + backend",
+      summary:
+        "A medical recommender that provides symptom-based suggestions — 10K+ preprocessed medical records behind a MySQL-backed Flask application.",
+      why:
+        "A hybrid model beat the obvious baseline by a wide margin: +22% accuracy over logistic regression.",
+      highlights: [
+        "Preprocessing pipeline over 10K+ medical records into MySQL",
+        "Hybrid Naive Bayes + artificial neural network model",
+        "22% accuracy improvement over a logistic-regression baseline",
+        "Served through a Flask web application",
+      ],
+      stack: ["Python", "MySQL", "Flask", "scikit-learn"],
+      repo: null,
+      demo: null,
+      image: null,
+      visual: "bars",
     },
     {
       id: "dcgan",
@@ -205,30 +261,77 @@ const SITE = {
   ],
 
   /* ---------------------------------------------------------------
-     TIMELINE — newest first. type: education | project | hackathon | work
-     Add internships/roles here (type: "work") as you confirm them.
+     EXPERIENCE — newest first. type: work | research | education
      --------------------------------------------------------------- */
   timeline: [
-    { date: "2026 · Nov", type: "project", title: "SpecView", org: "Solo build", text: "Desktop tool for quality-checking MR spectroscopy averages and saving their mean as DICOM." },
-    { date: "2026 · Mar", type: "project", title: "Targeted DCGAN", org: "Machine Learning", text: "Adversarial network trained to generate a single MNIST digit class." },
-    { date: "2025 · Oct", type: "project", title: "Pixie — ResNet18 on CIFAR-10", org: "with Ashwin Athappan", text: "From-scratch residual network benchmarked against a CNN baseline." },
-    { date: "2025 · May", type: "project", title: "Stereo 3D Reconstruction", org: "CSE 6367 · UTA", text: "Classical stereo pipeline from image pair to point cloud." },
-    { date: "2025 · Apr", type: "hackathon", title: "EDA Patrol Datathon", org: "Team “Gawkers”", text: "Exploratory data analysis notebook and written report.", link: "https://github.com/Dev-Dhanush-hub/EDA-Patrol---Datathon" },
-    { date: "2025 · Apr", type: "project", title: "Raft & Two-Phase Commit", org: "CSE 5306 · UTA", text: "Consensus and atomic-commit protocols over gRPC in Docker." },
-    { date: "2024 · Oct", type: "hackathon", title: "HackUTA 2024", org: "Team build", text: "Full-stack hackathon app: Next.js + TypeScript front end, Express + MongoDB API.", link: "https://github.com/Dev-Dhanush-hub/hackuta-2024" },
-    { date: "Current", type: "education", title: "M.S. Computer Science", org: "University of Texas at Arlington", text: "Coursework spanning computer vision, machine learning and distributed systems." },
+    {
+      type: "work", year: "2026", range: "May 2026 – Present",
+      title: "Data Engineer — Clinical Imaging & MRS Data Pipelines",
+      org: "UTA CIRC / Dr. Nelson Lab (Siemens 3T MRI)", place: "Arlington, TX",
+      bullets: [
+        "Architected and own a 7-stage Python ETL pipeline that turns raw MR spectroscopy data into structured clinical metrics for 223+ subjects in the ASHA cohort study, replacing a discontinued legacy tool.",
+        "Built a zero-dependency binary ingestion layer for proprietary Siemens .rda files — ASCII/binary headers and little-endian float64 arrays — feeding a source-agnostic extraction layer.",
+        "Designed the transformation stage (baseline correction, FFT, alignment, peak fitting) that standardises raw signals into analysis-ready features.",
+        "Automated per-subject data-quality checks (SNR, FWHM, shim quality) with JSON/CSV outputs; evolving the schema with Phase 2 fields while staying backward compatible; runs tracked in Databricks/MLflow.",
+      ],
+    },
+    {
+      type: "education", year: "2026", range: "May 2026",
+      title: "M.S. Computer Science", org: "University of Texas at Arlington", place: "GPA 3.9 / 4.0",
+      bullets: ["Data Analysis & Modeling Techniques, Distributed Systems, Design & Analysis of Algorithms, Machine Learning."],
+    },
+    {
+      type: "research", year: "2025", range: "Jan 2025 – May 2026",
+      title: "Student Research Volunteer — Computer Vision",
+      org: "University of Texas at Arlington", place: "Arlington, TX (Hybrid)",
+      bullets: ["Built an end-to-end stereo-vision data pipeline (Python, OpenCV, NumPy, PyTorch) for disparity estimation, depth computation and 3D reconstruction on the Middlebury dataset; visualised dense point clouds with Open3D and Plotly."],
+    },
+    {
+      type: "education", year: "2024", range: "Jul 2024",
+      title: "B.Tech. Computer Science", org: "Vellore Institute of Technology – AP", place: "",
+      bullets: [],
+    },
+    {
+      type: "work", year: "2024", range: "Feb 2024 – Jun 2024",
+      title: "Machine Learning Engineering Intern", org: "NVIDIA", place: "Bangalore, India",
+      bullets: ["Built and optimised predictive-maintenance ML models (PyTorch, TensorRT, CUDA); integrated Transformer NLP/CV inference pipelines and improved GPU performance with mixed precision."],
+    },
+    {
+      type: "work", year: "2023", range: "Dec 2023 – Jan 2024",
+      title: "Java Developer Intern", org: "Oasis Infobyte", place: "Remote",
+      bullets: ["Developed REST APIs backed by MySQL and automated build pipelines with Spring Boot and Maven; handled backend integration, unit testing and API documentation."],
+    },
+    {
+      type: "work", year: "2022", range: "Jun 2022 – Aug 2022",
+      title: "Full-Stack Developer Intern", org: "GrowthScribe", place: "Remote",
+      bullets: ["Built full-stack apps (React, Flask, MongoDB) deployed on AWS EC2 with S3 data storage; implemented authentication and routing."],
+    },
   ],
 
+  certifications: [
+    { issuer: "AWS Academy", name: "Cloud Foundations" },
+    { issuer: "NVIDIA DLI", name: "Deep Learning Fundamentals" },
+    { issuer: "NVIDIA DLI", name: "Transformer NLP" },
+    { issuer: "NVIDIA DLI", name: "Diffusion Models" },
+    { issuer: "NVIDIA DLI", name: "Predictive Maintenance AI" },
+  ],
+
+  leadership: {
+    title: "Program Assistant — UTA Campus Recreation",
+    badge: "Employee of the Year 2026",
+    text: "Promoted twice. Ran game-day operations and trained and scheduled officials.",
+  },
+
   /* ---------------------------------------------------------------
-     STACK — only tools that appear in the projects above.
+     STACK — from the resume and the projects above.
      --------------------------------------------------------------- */
   stack: [
-    { group: "Languages", code: "LANG", items: ["Python", "JavaScript", "TypeScript"] },
-    { group: "Machine Learning", code: "ML", items: ["PyTorch", "TensorFlow", "Keras", "scikit-learn", "NumPy"] },
-    { group: "Vision & Imaging", code: "CV", items: ["OpenCV", "Open3D", "pydicom", "Plotly", "Matplotlib", "seaborn"] },
-    { group: "Systems & Backend", code: "SYS", items: ["gRPC", "Protocol Buffers", "Docker", "Docker Compose", "Node.js", "Express", "MongoDB"] },
-    { group: "Apps & Interfaces", code: "UI", items: ["PySide6 / Qt", "pyqtgraph", "PyInstaller", "React", "Next.js"] },
-    { group: "Workflow", code: "OPS", items: ["Git", "GitHub", "Jupyter", "VS Code"] },
+    { group: "Data Engineering", code: "DATA", items: ["SQL", "Python", "Pandas", "NumPy", "SciPy", "ETL / ELT design", "Schema design & modeling", "Data validation & QA", "Databricks", "MLflow"] },
+    { group: "Streaming & Cloud", code: "CLOUD", items: ["Apache Kafka", "AWS S3", "AWS EKS", "AWS EC2", "AWS Lambda", "AWS SQS", "DynamoDB", "GCP Pub/Sub", "Cloud Run", "Vertex AI", "Docker", "Kubernetes", "Terraform", "CI/CD"] },
+    { group: "Databases & Systems", code: "SYS", items: ["MySQL", "MongoDB", "Neo4j", "REST APIs", "gRPC", "Protocol Buffers", "Microservices", "Distributed systems", "Git", "Agile / Scrum"] },
+    { group: "ML & Vision", code: "ML", items: ["PyTorch", "TensorFlow", "Keras", "scikit-learn", "TensorRT", "CUDA", "OpenCV", "Open3D", "pydicom"] },
+    { group: "Languages", code: "LANG", items: ["Python", "SQL", "Java", "C++", "C#", "JavaScript", "TypeScript", "R"] },
+    { group: "Apps & Interfaces", code: "UI", items: ["PySide6 / Qt", "pyqtgraph", "PyInstaller", "Flask", "Spring Boot", "React", "Next.js", "Node.js"] },
   ],
 
   /* ---------------------------------------------------------------
@@ -238,13 +341,14 @@ const SITE = {
   interests: [
     { id: "space", code: "01", title: "Space", tag: "ORBIT", text: "Launches, astronomy and the engineering it takes to put hardware somewhere nothing can be fixed by hand.", photo: null },
     { id: "motorsport", code: "02", title: "Motorsport", tag: "STAGE", text: "JDM, rally and touge. Machines tuned to the limit, and the telemetry that tells you where the limit is.", photo: null },
-    { id: "basketball", code: "03", title: "Basketball", tag: "COURT", text: "Reading the floor, trusting teammates, and competing every possession.", photo: null },
+    { id: "basketball", code: "03", title: "Basketball", tag: "COURT", text: "Reading the floor and competing every possession — and running game days and training officials for UTA Campus Recreation.", photo: null },
     { id: "train", code: "04", title: "Run / Train", tag: "SPLIT", text: "Running and lifting: consistent reps, honest logs, slow compounding progress.", photo: null },
   ],
 
   // Other public repos, listed small so the curated set stays focused.
   alsoOnGithub: [
-    { name: "OXSA (fork)", note: "MATLAB toolbox for MR spectroscopy analysis", url: "https://github.com/Dev-Dhanush-hub/OXSA" },
-    { name: "ML", note: "Machine-learning coursework & presentation", url: "https://github.com/Dev-Dhanush-hub/ML" },
+    { name: "HackUTA 2024", note: "team hackathon app — Next.js, Express, MongoDB", url: "https://github.com/Dev-Dhanush-hub/hackuta-2024" },
+    { name: "EDA Patrol", note: "datathon EDA notebook & report", url: "https://github.com/Dev-Dhanush-hub/EDA-Patrol---Datathon" },
+    { name: "OXSA (fork)", note: "MATLAB toolbox for MR spectroscopy", url: "https://github.com/Dev-Dhanush-hub/OXSA" },
   ],
 };

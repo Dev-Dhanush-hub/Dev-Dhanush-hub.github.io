@@ -53,14 +53,9 @@
       fig.classList.add("has-photo");
     }
 
-    const latest = S.projects.slice().sort((a, b) => b.year.localeCompare(a.year))[0];
-    $("#status-rows").innerHTML = [
-      ["Program", "M.S. CS · UTA"],
-      ["Focus", "AI · ML · CV"],
-      ["Projects", pad(S.projects.length), "hl"],
-      ["Tech stack", pad(allTools.length), "hl"],
-      ["Latest", latest ? latest.title : "—"],
-    ].map(([k, v, c]) => `<dt>${esc(k)}</dt><dd${c ? ` class="${c}"` : ""}>${esc(v)}</dd>`).join("");
+    const live = { "@projects": pad(S.projects.length), "@tools": pad(allTools.length) };
+    $("#status-rows").innerHTML = S.hero.status
+      .map(([k, v, c]) => `<dt>${esc(k)}</dt><dd${c ? ` class="${c}"` : ""}>${esc(live[v] || v)}</dd>`).join("");
 
     $$('[data-link="github"]').forEach((a) => (a.href = S.links.github));
     $$('[data-link="linkedin"]').forEach((a) => (a.href = S.links.linkedin));
@@ -142,6 +137,33 @@
         <text class="lbl" x="24" y="352">gRPC · PROTOBUF · DOCKER COMPOSE</text>
       </svg>`;
     }
+    if (kind === "scatter") {
+      // Illustration: listings clustered by location, price vs. size trend line.
+      const pts = [];
+      const centers = [[170, 230, "var(--orbit)"], [330, 170, "var(--accent)"], [460, 110, "var(--signal)"]];
+      let seed = 7; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+      centers.forEach(([cx, cy, col]) => { for (let i = 0; i < 26; i++) pts.push(`<circle cx="${(cx + (rnd() - 0.5) * 120).toFixed(1)}" cy="${(cy + (rnd() - 0.5) * 80).toFixed(1)}" r="3" fill="${col}" opacity=".75"/>`); });
+      return `<svg class="gen" viewBox="0 0 600 375" role="img" aria-label="Illustration of rental listings grouped into three location clusters with a price trend line">
+        ${[0, 1, 2, 3].map((i) => `<line class="gridl" x1="50" x2="570" y1="${70 + i * 70}" y2="${70 + i * 70}"/>`).join("")}
+        <line class="axis" x1="50" y1="320" x2="570" y2="320"/><line class="axis" x1="50" y1="40" x2="50" y2="320"/>
+        ${pts.join("")}
+        <path class="trace draw" style="--len:700" d="M70 290 L560 70"/>
+        <text class="lbl" x="56" y="30">PRICE</text><text class="lbl" x="570" y="345" text-anchor="end">SIZE · LOCATION CLUSTERS</text>
+      </svg>`;
+    }
+    if (kind === "bars") {
+      // Illustration: hybrid model vs. baseline (relative, +22% per the resume).
+      const base = 150, hybrid = Math.round(base * 1.22);
+      return `<svg class="gen" viewBox="0 0 600 375" role="img" aria-label="Illustration comparing a logistic-regression baseline with a hybrid Naive Bayes and neural network model that is 22 percent more accurate">
+        <line class="axis" x1="60" y1="300" x2="560" y2="300"/>
+        <rect x="140" y="${300 - base}" width="110" height="${base}" fill="rgba(255,255,255,.14)"/>
+        <rect x="350" y="${300 - hybrid}" width="110" height="${hybrid}" fill="var(--accent)" opacity=".85"/>
+        <text class="lbl" x="195" y="324" text-anchor="middle">LOGISTIC REG.</text>
+        <text class="lbl" x="405" y="324" text-anchor="middle">NB + ANN</text>
+        <text class="lbl" x="405" y="${290 - hybrid}" text-anchor="middle" style="fill:var(--accent);font-size:14px">+22%</text>
+        <text class="lbl" x="60" y="40">ACCURACY · RELATIVE TO BASELINE</text>
+      </svg>`;
+    }
     return `<svg class="gen" viewBox="0 0 600 375" aria-hidden="true"><use href="#i-mark" x="240" y="128" width="120" height="120" style="color:rgba(255,255,255,.2)"/></svg>`;
   }
 
@@ -173,11 +195,11 @@
     const stack = `<div><p class="card__label">Stack</p><ul class="chips">${p.stack.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`;
     const links =
       (p.demo ? ext(p.demo, "", `${icon("arrow")}Live demo<span class="sr-only"> of ${esc(p.title)}</span>`) : "") +
-      ext(p.repo, "", `${icon("github")}View source<span class="sr-only"> for ${esc(p.title)} on GitHub</span>`);
+      (p.repo ? ext(p.repo, "", `${icon("github")}View source<span class="sr-only"> for ${esc(p.title)} on GitHub</span>`) : `<span class="card__private">Code not public · details on request</span>`);
     return `<article class="card reveal${p.featured ? " card--featured" : ""}" data-cats="${esc(cats)}" aria-labelledby="p-${esc(p.id)}">
       <div class="card__visual${p.featured ? " card__visual--plate" : ""}">${visual}<span class="tag">SS${pad(i + 1)} · ${esc(p.role)}</span></div>
       <div class="card__body">
-        <div class="card__meta"><span><b>PROJECT // ${num}</b> · ${esc(p.year)}</span><span class="pill${p.status === "Active" ? " pill--active" : ""}">${esc(p.status)}</span></div>
+        <div class="card__meta"><span><b>PROJECT // ${num}</b>${p.year ? ` · ${esc(p.year)}` : ""}</span><span class="pill${p.status === "Active" ? " pill--active" : ""}">${esc(p.status)}</span></div>
         <h3 id="p-${esc(p.id)}">${esc(p.title)}</h3>
         <p class="card__sub">${esc(p.subtitle)}</p>
         <p class="card__summary">${esc(p.summary)}</p>
@@ -223,26 +245,30 @@
 
   /* ---------------------------- TIMELINE ---------------------------- */
   function renderTimeline() {
-    const labels = { education: "Education", project: "Project", hackathon: "Hackathon / Datathon", work: "Experience" };
-    $("#track").innerHTML = S.timeline.map((t, i) => {
-      const [yr, mo] = t.date.split(" · ");
-      return `<li class="track__item reveal" data-type="${esc(t.type)}">
-        <div class="track__date">${esc(yr)}${mo ? `<small>${esc(mo)}</small>` : ""}</div>
+    const labels = { work: "Experience", research: "Research", education: "Education" };
+    $("#track").innerHTML = S.timeline.map((t, i) => `<li class="track__item reveal" data-type="${esc(t.type)}">
+        <div class="track__date">${esc(t.year)}<small>${esc(t.range)}</small></div>
         <span class="track__node" aria-hidden="true"></span>
         <div class="track__card">
           <span class="track__type track__type--${esc(t.type)}">${esc(labels[t.type] || t.type)} · L${pad(S.timeline.length - i)}</span>
-          <h3>${t.link ? ext(t.link, "", esc(t.title)) : esc(t.title)}</h3>
-          <p class="track__org">${esc(t.org)}</p>
-          <p>${esc(t.text)}</p>
+          <h3>${esc(t.title)}</h3>
+          <p class="track__org">${esc(t.org)}${t.place ? ` · ${esc(t.place)}` : ""}</p>
+          ${t.bullets && t.bullets.length ? `<ul class="track__list">${t.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
         </div>
-      </li>`;
-    }).join("");
+      </li>`).join("");
+
+    const box = $("#creds");
+    if (!box) return;
+    const certs = (S.certifications || []).map((c) => `<li><span>${esc(c.issuer)}</span>${esc(c.name)}</li>`).join("");
+    const L = S.leadership;
+    box.innerHTML = (certs ? `<div class="creds__card reveal"><p class="card__label">Certifications</p><ul class="creds__list">${certs}</ul></div>` : "") +
+      (L ? `<div class="creds__card creds__card--lead reveal"><p class="card__label">Leadership</p><p class="creds__badge">${esc(L.badge)}</p><h3>${esc(L.title)}</h3><p>${esc(L.text)}</p></div>` : "");
   }
 
   /* ------------------------------ STACK ----------------------------- */
   function renderStack() {
     $("#spec").innerHTML =
-      `<div class="spec__summary"><span><b>${pad(allTools.length)}</b>tools in use</span><span><b>${pad(S.stack.length)}</b>systems</span><span><b>${pad(S.projects.length)}</b>projects as evidence</span></div>` +
+      `<div class="spec__summary"><span><b>${pad(allTools.length)}</b>tools in use</span><span><b>${pad(S.stack.length)}</b>systems</span><span><b>${pad(S.timeline.filter((t) => t.type !== "education").length)}</b>roles</span></div>` +
       S.stack.map((g) => `<div class="spec__row reveal">
         <div class="spec__key"><span class="spec__code">${esc(g.code)}</span><span class="spec__name">${esc(g.group)}</span><span class="spec__count">${pad(g.items.length)}</span></div>
         <div class="spec__items"><ul class="chips" aria-label="${esc(g.group)}">${g.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
@@ -253,7 +279,7 @@
   function renderAbout() {
     const photo = imgTag(S.about.photo, S.about.photoAlt, { sizes: "(max-width: 900px) 90vw, 420px" });
     $("#about-media").innerHTML = photo
-      ? `<figure class="frame">${photo}<figcaption>UT Arlington · Graduation day</figcaption></figure>`
+      ? `<figure class="frame">${photo}<figcaption>${esc(S.about.photoCaption || "")}</figcaption></figure>`
       : `<div class="about-card" aria-hidden="true"><svg viewBox="0 0 200 250">
           <g fill="none" stroke="currentColor" style="color:var(--line-2)">
             <circle cx="100" cy="110" r="78"/><circle cx="100" cy="110" r="56" stroke-dasharray="2 6"/>
