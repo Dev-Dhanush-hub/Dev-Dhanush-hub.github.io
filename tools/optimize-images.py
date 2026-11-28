@@ -44,7 +44,8 @@ def process(path: Path, category: str) -> dict | None:
     dest_dir.mkdir(parents=True, exist_ok=True)
     im = Image.open(path)
 
-    if getattr(im, "is_animated", False):
+    # iPhone JPEGs are often MPO (an extra depth/gain-map frame) — not animations.
+    if getattr(im, "is_animated", False) and im.format in ("GIF", "WEBP", "PNG"):
         dest = dest_dir / f"{key}.webp"
         frames, durations = [], []
         scale = min(1.0, 320 / max(im.size))  # animations stay small: they're decorative
