@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<!--
+  Dhanush Srinivas — personal portfolio.
+  Content lives in config.js; js/main.js renders it into the sections below.
+  Structure adapted from portfolio-starter-kit by Christian Y. Wu (MIT).
+-->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="color-scheme" content="dark light" />
+
+  <title>Dhanush Srinivas — Computer Vision, ML &amp; Systems</title>
+  <meta name="description" content="Dhanush Srinivas — M.S. Computer Science student at UT Arlington building computer-vision pipelines, deep-learning models, distributed systems and scientific desktop tools." />
+  <meta name="author" content="Dhanush Srinivas" />
+  <link rel="canonical" href="https://dev-dhanush-hub.github.io/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dhanush Srinivas" />
+  <meta property="og:title" content="Dhanush Srinivas — Computer Vision, ML & Systems" />
+  <meta property="og:description" content="Computer-vision pipelines, deep-learning models, distributed systems and scientific tooling. M.S. Computer Science, UT Arlington." />
+  <meta property="og:url" content="https://dev-dhanush-hub.github.io/" />
+  <meta property="og:image" content="https://dev-dhanush-hub.github.io/assets/img/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Dhanush Srinivas — portfolio card with orbital and telemetry graphics" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dhanush Srinivas — Computer Vision, ML & Systems" />
+  <meta name="twitter:description" content="Computer-vision pipelines, deep-learning models, distributed systems and scientific tooling." />
+  <meta name="twitter:image" content="https://dev-dhanush-hub.github.io/assets/img/og-image.png" />
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#07080b" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dhanush Srinivas",
+    "url": "https://dev-dhanush-hub.github.io/",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "The University of Texas at Arlington" },
+    "knowsAbout": ["Computer Vision", "Machine Learning", "Distributed Systems", "Python"],
+    "sameAs": [
+      "https://github.com/Dev-Dhanush-hub",
+      "https://www.linkedin.com/in/dhanush-srinivas-2391b9325/"
+    ]
+  }
+  </script>
+
+  <!-- Apply saved theme / race mode before first paint (whitelisted values only). -->
+  <script>
+    (function () {
+      var el = document.documentElement;
+      try {
+        var t = localStorage.getItem("ds-theme");
+        if (t === "light" || t === "dark") el.setAttribute("data-theme", t);
+        if (localStorage.getItem("ds-race") === "1") el.setAttribute("data-race", "on");
+      } catch (e) {}
+      el.classList.add("js");
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Scroll progress styled as a shift-light / rev bar -->
+  <div class="revbar" aria-hidden="true"><span id="revbar-fill"></span></div>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="#top">
+        <svg class="nav__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-mark"/></svg>
+        <span>DHANUSH<b>.</b>S</span><span class="sr-only"> (Dhanush Srinivas), back to top</span>
+      </a>
+      <nav class="nav__links" id="nav-links" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#stack">Stack</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav__tools">
+        <button class="tool-btn" id="race-toggle" type="button" aria-pressed="false" title="Race mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flag"/></svg>
+          <span class="tool-btn__label">Race</span>
+        </button>
+        <button class="tool-btn tool-btn--k" id="palette-open" type="button" title="Command palette">
+          <span class="sr-only">Open command palette, </span><kbd>Ctrl</kbd><kbd>K</kbd>
+        </button>
+        <button class="nav__burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top" aria-labelledby="hero-name">
+      <canvas class="hero__stars" id="starfield" aria-hidden="true"></canvas>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow" id="hero-kicker"><span class="dot"></span>M.S. Computer Science · UT Arlington</p>
+          <h1 class="hero__name" id="hero-name">Dhanush <span class="last">Srinivas</span></h1>
+          <p class="hero__headline" id="hero-headline">Software that <em>sees</em>, learns &amp; agrees.</p>
+          <p class="hero__summary" id="hero-summary">I build computer-vision pipelines, deep-learning models and distributed systems — and lately, desktop tools for medical spectroscopy data. I like problems where the math has to survive contact with real data.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#work">View my work <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+            <a class="btn" href="https://github.com/Dev-Dhanush-hub" target="_blank" rel="noopener" data-link="github"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/dhanush-srinivas-2391b9325/" target="_blank" rel="noopener" data-link="linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+            <a class="btn" href="https://www.linkedin.com/in/dhanush-srinivas-2391b9325/" target="_blank" rel="noopener" data-link="resume"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg>Resume</a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="orbit" id="orbit" aria-hidden="true">
+            <svg class="orbit__rings" viewBox="0 0 400 400">
+              <circle cx="200" cy="200" r="196" class="ring ring--ticks"/>
+              <circle cx="200" cy="200" r="172" class="ring"/>
+              <ellipse cx="200" cy="200" rx="190" ry="70" class="ring ring--tilt"/>
+              <g class="sat sat--a"><circle cx="200" cy="28" r="4"/></g>
+              <g class="sat sat--b"><circle cx="390" cy="200" r="3"/></g>
+            </svg>
+          </div>
+          <figure class="portrait" id="hero-portrait">
+            <div class="portrait__fallback" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><use href="#i-mark"/></svg>
+            </div>
+          </figure>
+
+          <aside class="status" aria-label="Mission status">
+            <header class="status__head"><span class="led"></span><span data-race-text="LIVE TIMING">SYSTEM ONLINE</span><time id="status-clock">--:--</time></header>
+            <dl class="status__rows" id="status-rows"><dt>Program</dt><dd>M.S. CS · UTA</dd><dt>Focus</dt><dd>AI · ML · CV</dd><dt>Projects</dt><dd class="hl">05</dd><dt>Tech stack</dt><dd class="hl">30</dd><dt>Latest</dt><dd>SpecView</dd></dl>
+            <div class="status__trace" aria-hidden="true">
+              <svg viewBox="0 0 200 36" preserveAspectRatio="none"><path id="trace-path" d=""/></svg>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#work" aria-label="Scroll to projects"><span>SCROLL</span><i></i></a>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__index"><span>01</span> / Selected work <span class="jp" lang="ja">作品</span></p>
+          <h2 id="work-title">Projects, built and shipped</h2>
+          <p class="section__lede">Curated from my GitHub. Each one is a problem I wanted to understand end to end.</p>
+        </header>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
+        <p class="sr-only" id="filter-status" aria-live="polite"></p>
+        <div class="projects" id="projects"></div>
+        <aside class="also" id="also"></aside>
+      </div>
+    </section>
+
+    <!-- ================= TIMELINE ================= -->
+    <section class="section section--alt" id="timeline" aria-labelledby="timeline-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__index"><span>02</span> / Timeline <span class="jp" lang="ja">経歴</span></p>
+          <h2 id="timeline-title">Stage log</h2>
+          <p class="section__lede">Education, coursework projects and hackathons, newest first.</p>
+        </header>
+        <ol class="track" id="track"></ol>
+      </div>
+    </section>
+
+    <!-- ================= STACK ================= -->
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__index"><span>03</span> / Tech stack <span class="jp" lang="ja">技術</span></p>
+          <h2 id="stack-title">Spec sheet</h2>
+          <p class="section__lede">Only what I've actually used in the projects above. No percentage bars.</p>
+        </header>
+        <div class="spec" id="spec"></div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section section--alt" id="about" aria-labelledby="about-title">
+      <div class="container about">
+        <div class="about__media" id="about-media"></div>
+        <div class="about__copy">
+          <header class="section__head">
+            <p class="section__index"><span>04</span> / About <span class="jp" lang="ja">自己紹介</span></p>
+            <h2 id="about-title">The driver behind the data</h2>
+          </header>
+          <div id="about-text"></div>
+          <dl class="facts" id="about-facts"></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BEYOND ================= -->
+    <section class="section" id="beyond" aria-labelledby="beyond-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__index"><span>05</span> / Outside the terminal <span class="jp" lang="ja">趣味</span></p>
+          <h2 id="beyond-title">Beyond the code</h2>
+        </header>
+        <div class="interests" id="interests"></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact">
+        <p class="section__index"><span>06</span> / Contact <span class="jp" lang="ja">連絡</span></p>
+        <h2 id="contact-title">Open to internships &amp; full-time roles<br/>in ML, vision and software.</h2>
+        <p class="section__lede">The fastest way to reach me is LinkedIn or email. My code is all on GitHub.</p>
+        <ul class="contact__list" id="contact-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <p class="footer__name">Dhanush Srinivas</p>
+        <p class="footer__tag">Built with curiosity + code.</p>
+      </div>
+      <div class="footer__links">
+        <a href="https://github.com/Dev-Dhanush-hub" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg></a>
+        <a href="https://www.linkedin.com/in/dhanush-srinivas-2391b9325/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+      </div>
+      <p class="footer__meta">© <span id="year">2026</span> Dhanush Srinivas · <button type="button" class="linklike" id="footer-palette">Press Ctrl + K</button></p>
+    </div>
+  </footer>
+
+  <!-- ================= COMMAND PALETTE ================= -->
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-labelledby="palette-label" hidden>
+    <div class="palette__backdrop" data-close></div>
+    <div class="palette__panel">
+      <label class="palette__search">
+        <span class="sr-only" id="palette-label">Command palette</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="palette-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command…" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" />
+        <kbd>Esc</kbd>
+      </label>
+      <ul class="palette__list" id="palette-list" role="listbox" aria-label="Commands"></ul>
+    </div>
+  </div>
+
+  <!-- ================= MISSION CONTROL ================= -->
+  <div class="mc" id="mission" role="dialog" aria-modal="true" aria-labelledby="mc-title" hidden>
+    <div class="palette__backdrop" data-close></div>
+    <div class="mc__panel">
+      <header class="mc__head">
+        <h2 id="mc-title"><span class="led"></span>Mission Control</h2>
+        <button type="button" class="mc__close" data-close aria-label="Close Mission Control">×</button>
+      </header>
+      <div class="mc__grid" id="mc-grid"></div>
+      <p class="mc__foot">Live readouts from this browser session. Nothing is tracked or sent anywhere.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ================= ICON SPRITE ================= -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="16" cy="16" rx="14.5" ry="5.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".5" transform="rotate(-24 16 16)"/><path d="M10 9.5h5.2c3.8 0 6.3 2.6 6.3 6.5s-2.5 6.5-6.3 6.5H10z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="25.6" cy="10.4" r="1.8" fill="var(--accent, #e63946)"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8zM14 3v5h5M8.5 13h7M8.5 16.5h5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 5.5h17v13h-17zM3.5 6l8.5 7 8.5-7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 21V4"/><path fill="currentColor" d="M5 4h3v3H5zM11 4h3v3h-3zM8 7h3v3H8zM14 7h3v3h-3zM5 10h3v3H5zM11 10h3v3h-3zM17 4h2v3h-2zM17 10h2v3h-2z"/><path fill="none" stroke="currentColor" stroke-width="1.2" d="M5 4h14v9H5"/></symbol>
+  </svg>
+
+  <noscript>
+    <style>.js-only{display:none}</style>
+    <p style="padding:1rem;text-align:center">This site renders its sections with JavaScript. You can find all of my work at <a href="https://github.com/Dev-Dhanush-hub">github.com/Dev-Dhanush-hub</a>.</p>
+  </noscript>
+
+  <script src="config.js"></script>
+  <script src="assets/media.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
