@@ -1,70 +1,100 @@
-# Getting Started with Create React App
+# dev-dhanush-hub.github.io
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio of **Dhanush Srinivas**, M.S. Computer Science at UT Arlington.
 
-## Available Scripts
+**Live:** https://dev-dhanush-hub.github.io/
 
-In the project directory, you can run:
+The visual direction is *an engineer's command center*: a deep-space base, motorsport telemetry details and an athletic stats layer, all sitting on a serious technical foundation.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Plain **HTML + CSS + JavaScript**, with no framework, no build step and no runtime dependencies
+- Content lives in **one file** (`config.js`) and is rendered by `js/main.js`
+- Fonts: Chakra Petch (display) and JetBrains Mono (metadata), self-hosted as WOFF2 (SIL OFL)
+- Visuals are drawn with canvas/SVG/CSS (starfield, orbits, telemetry), so there are no stock images
+- An image pipeline (`tools/optimize-images.py`, Pillow) produces WebP files and the `assets/media.js` manifest
+- Hosted free on **GitHub Pages**
 
-### `npm test`
+```
+index.html              page shell, SEO / Open Graph / JSON-LD
+config.js               ← ALL CONTENT: projects, timeline, stack, about, links
+js/main.js              renderer + interactions (palette, race mode, starfield…)
+css/styles.css          design system (tokens at the top)
+assets/
+  media.js              AUTO-GENERATED image manifest
+  img/                  favicon, icons, og-image.png
+  projects/ personal/ … optimised WebP images
+_source/                original images (personal folders are git-ignored)
+tools/optimize-images.py
+404.html  robots.txt  sitemap.xml  site.webmanifest  .nojekyll
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Run locally
 
-### `npm run build`
+Any static server works. Opening `index.html` directly from disk also works.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+python -m http.server 8000
+# → http://localhost:8000
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Update content
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Everything is in **`config.js`**:
 
-### `npm run eject`
+| To change… | Edit |
+|---|---|
+| Headline / summary | `hero` |
+| Add or reorder projects | `projects` (set `featured: true` for the wide treatment) |
+| Experience, education, hackathons | `timeline` (use `type: "work"` for jobs/internships) |
+| Skills | `stack` (only list tools you've actually used) |
+| About text | `about` |
+| Email / resume | `links` |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Add your resume
+1. Save the PDF as `assets/resume.pdf`
+2. In `config.js`, set `links.resume: "assets/resume.pdf"`
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Every Resume button then downloads the PDF, and a Resume row is added to Contact.
+Until then, the Resume buttons point to LinkedIn.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Add photos
+1. Drop the originals into the matching folder:
+   - `_source/personal/profile.jpg`, used in the hero
+   - `_source/personal/graduation.jpg`, used in About
+   - `_source/motorsport/…`, `_source/sports/…`, `_source/space/…`
+2. Run `pip install pillow` once, then:
+   ```bash
+   python tools/optimize-images.py
+   ```
+   This fixes rotation, **strips EXIF/GPS metadata**, writes 480/960/1600px WebP files to `assets/`, and regenerates `assets/media.js`.
+3. Reference images by `"folder/filename"` in `config.js`. `hero.photo: "personal/profile"` is already wired up. For the interest cards, set e.g. `photo: "motorsport/rally-01"` and add a `photoAlt`.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+An image that isn't in `assets/media.js` is skipped and a drawn visual is shown instead, so the site never displays a broken image.
 
-## Learn More
+## Deploy (GitHub Pages)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+This repo is a *user site* (`<username>.github.io`), so it is served from the root.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1. Push to `main`.
+2. In the repo, open **Settings → Pages → Build and deployment** and choose **Source: Deploy from a branch** → `main` / `(root)`.
+3. Wait about a minute, then visit https://dev-dhanush-hub.github.io/
 
-### Code Splitting
+`.nojekyll` is included so Pages serves the files exactly as they are.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Easter eggs
 
-### Analyzing the Bundle Size
+- **Ctrl / ⌘ + K**: command palette (navigate, open links, toggle theme, race mode, Mission Control)
+- **Race** button in the nav: switches the accent to telemetry yellow and adds track markings
+- **Mission Control** (from the palette): live readouts for the current browser session
+- **↑ ↑ ↓ ↓ ← → ← → B A**: you'll see
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+All motion respects `prefers-reduced-motion`.
 
-### Making a Progressive Web App
+## Credits
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Structure and single-config content model adapted from
+[portfolio-starter-kit](https://github.com/Christian-Y-Wu/portfolio-starter-kit) by Christian Y. Wu (MIT).
+See `LICENSE`.

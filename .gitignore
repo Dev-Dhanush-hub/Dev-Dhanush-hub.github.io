@@ -1,23 +1,14 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Personal photo originals stay local (they can contain EXIF/GPS data).
+# Only the optimised, metadata-stripped copies in assets/ are published.
+_source/*/*
+!_source/*/.gitkeep
+!_source/projects/
+!_source/projects/*
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
-
-# testing
-/coverage
-
-# production
-/build
-
-# misc
+# OS / editor
 .DS_Store
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+__pycache__/
