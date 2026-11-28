@@ -8,7 +8,8 @@
          python tools/optimize-images.py
        then reference them by key, e.g.  photo: "personal/profile".
        Anything not found in assets/media.js is skipped automatically.
-     • Sources: GitHub repos + resume (assets/resume.pdf). Keep it factual.
+     • Sources: LinkedIn profile export, GitHub repos and the resume
+       (assets/resume.pdf). Keep it factual.
 
    Content model adapted from portfolio-starter-kit by Christian Y. Wu
    (MIT) — see LICENSE.
@@ -30,15 +31,15 @@ const SITE = {
   },
 
   hero: {
-    kicker: "Data Engineer · M.S. Computer Science, UT Arlington",
+    kicker: "Software Developer · Data Engineer — Clinical Imaging Research Center",
     // Rendered as one line; the <em> word gets the accent colour.
     headline: ["Raw signal in.", "<em>Clean data</em> out."],
     summary:
-      "I design and own production data pipelines end to end — binary ingestion, schema design, transformation, automated quality checks and analysis-ready outputs. Background in ML engineering at NVIDIA, computer vision and distributed systems.",
+      "I build production data pipelines and software for clinical imaging research at UT Arlington — binary ingestion, signal processing, automated quality checks and analysis-ready outputs. Background in ML at NVIDIA, computer vision and distributed systems.",
     photo: "personal/profile", // used if present in assets/media.js
     status: [
-      ["Role", "Data Engineer"],
-      ["Lab", "UTA CIRC · 3T MRI"],
+      ["Role", "SWE · Data Engineer"],
+      ["Lab", "CIRC · Siemens 3T MRI"],
       ["Degree", "M.S. CS '26 · 3.9"],
       ["Projects", "@projects", "hl"], // "@projects" / "@tools" = live counts
       ["Tech stack", "@tools", "hl"],
@@ -47,18 +48,18 @@ const SITE = {
 
   about: {
     photo: "personal/graduation",
-    photoAlt: "Dhanush holding a University of Texas at Arlington diploma cover outdoors on a sunny day",
+    photoAlt: "Dhanush in a grey suit holding a University of Texas at Arlington diploma cover outdoors on a sunny day",
     photoCaption: "UT Arlington · M.S. Computer Science, 2026",
     paragraphs: [
-      "I'm a data engineer with an M.S. in Computer Science from the University of Texas at Arlington, where I now build clinical imaging data pipelines in Dr. Nelson's lab at UTA CIRC.",
-      "My day-to-day is turning proprietary, messy inputs into data people can trust: decoding raw Siemens MR spectroscopy files byte by byte, standardising the signals, checking quality automatically for every subject, and shipping structured outputs that downstream analysis can rely on. Before that I optimised GPU inference pipelines as an ML engineering intern at NVIDIA, and built APIs and full-stack apps as an intern at Oasis Infobyte and GrowthScribe.",
-      "Away from the keyboard I'm the same person with different instruments — following launches and orbital mechanics, rally and Japanese car culture, playing basketball, running and lifting. All of it rewards the same thing I try to bring to engineering: measure honestly, iterate, and show up again tomorrow.",
+      "I'm a software developer and data engineer at UT Arlington's Clinical Imaging Research Center (Siemens 3T MRI). I finished my M.S. in Computer Science at UTA in May 2026.",
+      "My work turns proprietary, messy inputs into data clinicians can trust: parsing raw Siemens MAGNETOM spectroscopy files byte by byte, running the full signal-processing chain, and producing per-subject reports with automated QA for a 223+ subject cardiac cohort study. Before that I was a machine learning intern at NVIDIA, and built backend and web systems at Oasis Infobyte and GrowthScribe.",
+      "Outside the lab I spent 17 months with UTA Campus Recreation — refereeing intramurals, lifeguarding, and eventually running basketball and flag football as a Program Assistant — and I'm part of the EXCEL UTA leadership circle. I also follow launches, rally and Japanese car culture, and I run and lift. My motto: “Failure is not an option.”",
     ],
     facts: [
-      ["Now", "Data Engineer, UTA CIRC"],
+      ["Now", "SWE · Data Engineer, CIRC"],
       ["Based", "Arlington, TX"],
-      ["M.S. Computer Science", "UT Arlington · 2026 · GPA 3.9"],
-      ["B.Tech. Computer Science", "VIT-AP · 2024"],
+      ["M.S. Computer Science", "UT Arlington · 2024–2026 · GPA 3.9"],
+      ["Campus Rec", "6 roles · Employee of the Year 2026"],
     ],
   },
 
@@ -261,65 +262,119 @@ const SITE = {
   ],
 
   /* ---------------------------------------------------------------
-     EXPERIENCE — newest first. type: work | research | education
+     EXPERIENCE — engineering & research roles, newest first.
+     type: work | research   (Campus Rec roles live in campusRec below)
      --------------------------------------------------------------- */
   timeline: [
     {
-      type: "work", year: "2026", range: "May 2026 – Present",
-      title: "Data Engineer — Clinical Imaging & MRS Data Pipelines",
-      org: "UTA CIRC / Dr. Nelson Lab (Siemens 3T MRI)", place: "Arlington, TX",
+      type: "work", year: "2026", range: "Apr 2026 – Present",
+      title: "Software Developer — Data Engineer",
+      org: "Clinical Imaging Research Center (Siemens 3T MRI), UT Arlington", place: "Arlington, TX",
       bullets: [
-        "Architected and own a 7-stage Python ETL pipeline that turns raw MR spectroscopy data into structured clinical metrics for 223+ subjects in the ASHA cohort study, replacing a discontinued legacy tool.",
-        "Built a zero-dependency binary ingestion layer for proprietary Siemens .rda files — ASCII/binary headers and little-endian float64 arrays — feeding a source-agnostic extraction layer.",
-        "Designed the transformation stage (baseline correction, FFT, alignment, peak fitting) that standardises raw signals into analysis-ready features.",
-        "Automated per-subject data-quality checks (SNR, FWHM, shim quality) with JSON/CSV outputs; evolving the schema with Phase 2 fields while staying backward compatible; runs tracked in Databricks/MLflow.",
+        "Architected a 7-stage clinical data pipeline automating myocardial triglyceride (MTGC) quantification from cardiac ¹H MR spectroscopy for 223+ subjects in the ASHA cardiac cohort study, replacing a discontinued clinical tool (NUTS).",
+        "Built a custom binary parser for Siemens MAGNETOM .rda files with no external dependencies — proprietary ASCII/binary headers and little-endian float64 complex FID arrays (1024 points, 2000 Hz spectral width) — enabling DICOM-agnostic clinical data extraction.",
+        "Implemented the full MRS signal-processing chain in SciPy: baseline correction, exponential apodization, zero-filled FFT, auto-phasing, water-referenced frequency alignment and pseudo-Voigt fitting to resolve IMCL/EMCL lipid peaks at 3T.",
+        "Produced per-subject IMCL/EMCL/MTGC reports with automated QA flags (SNR, FWHM, shim quality), structured as JSON/CSV for downstream clinical analysis; Phase 2 T1/T2 correction in progress.",
       ],
-    },
-    {
-      type: "education", year: "2026", range: "May 2026",
-      title: "M.S. Computer Science", org: "University of Texas at Arlington", place: "GPA 3.9 / 4.0",
-      bullets: ["Data Analysis & Modeling Techniques, Distributed Systems, Design & Analysis of Algorithms, Machine Learning."],
     },
     {
       type: "research", year: "2025", range: "Jan 2025 – May 2026",
       title: "Student Research Volunteer — Computer Vision",
-      org: "University of Texas at Arlington", place: "Arlington, TX (Hybrid)",
-      bullets: ["Built an end-to-end stereo-vision data pipeline (Python, OpenCV, NumPy, PyTorch) for disparity estimation, depth computation and 3D reconstruction on the Middlebury dataset; visualised dense point clouds with Open3D and Plotly."],
-    },
-    {
-      type: "education", year: "2024", range: "Jul 2024",
-      title: "B.Tech. Computer Science", org: "Vellore Institute of Technology – AP", place: "",
-      bullets: [],
+      org: "University of Texas at Arlington", place: "Arlington, TX",
+      bullets: [
+        "Built an end-to-end stereo vision pipeline (Python, OpenCV, NumPy, PyTorch) for disparity estimation, depth computation and 3D spatial reconstruction on the Middlebury dataset.",
+        "Implemented SAD-based stereo matching with thresholding, smoothing and sub-pixel filtering; generated dense point clouds via reprojectImageTo3D, visualised with Open3D and Plotly.",
+        "Modeled spatial geometry using camera calibration and coordinate transforms; explored graph/mesh representations for structured ML applications.",
+      ],
     },
     {
       type: "work", year: "2024", range: "Feb 2024 – Jun 2024",
-      title: "Machine Learning Engineering Intern", org: "NVIDIA", place: "Bangalore, India",
+      title: "Machine Learning Intern", org: "NVIDIA", place: "Bengaluru, India",
       bullets: ["Built and optimised predictive-maintenance ML models (PyTorch, TensorRT, CUDA); integrated Transformer NLP/CV inference pipelines and improved GPU performance with mixed precision."],
     },
     {
-      type: "work", year: "2023", range: "Dec 2023 – Jan 2024",
-      title: "Java Developer Intern", org: "Oasis Infobyte", place: "Remote",
-      bullets: ["Developed REST APIs backed by MySQL and automated build pipelines with Spring Boot and Maven; handled backend integration, unit testing and API documentation."],
+      type: "work", year: "2023", range: "Dec 2023 – Mar 2024",
+      title: "Java Developer Intern", org: "Oasis Infobyte", place: "Bengaluru, India",
+      bullets: [
+        "Developed and optimised Java backend modules — user authentication, data processing and REST API integrations — following object-oriented principles and design patterns.",
+        "Wrote unit tests, debugged and resolved performance bottlenecks; worked with front-end developers and project managers on integration and deployment.",
+        "Used Git for version control and Maven for project management.",
+      ],
     },
     {
       type: "work", year: "2022", range: "Jun 2022 – Aug 2022",
-      title: "Full-Stack Developer Intern", org: "GrowthScribe", place: "Remote",
-      bullets: ["Built full-stack apps (React, Flask, MongoDB) deployed on AWS EC2 with S3 data storage; implemented authentication and routing."],
+      title: "Full Stack Developer Intern", org: "GrowthScribe", place: "Bengaluru, India",
+      bullets: [
+        "Designed and built responsive web applications with HTML, CSS, JavaScript and React alongside cross-functional teams.",
+        "Optimised pages for speed and performance, integrated third-party APIs and ensured mobile compatibility.",
+        "Worked directly with clients on requirements, using Git in an Agile environment.",
+      ],
     },
   ],
 
+  education: [
+    { degree: "Master of Science, Computer Science", school: "The University of Texas at Arlington", range: "Aug 2024 – May 2026",
+      detail: "GPA 3.9 / 4.0 · Data Analysis & Modeling Techniques, Distributed Systems, Design & Analysis of Algorithms, Machine Learning" },
+    { degree: "Bachelor of Engineering, Computer Science", school: "VIT-AP University", range: "Aug 2020 – Jul 2024", detail: "" },
+    { degree: "12th CBSE · PCM-PE", school: "Delhi Public School (DPS)", range: "Jun 2018 – May 2020", detail: "" },
+    { degree: "10th ICSE", school: "Christ Academy Institute for Advanced Studies", range: "May 2018", detail: "" },
+  ],
+
   certifications: [
-    { issuer: "AWS Academy", name: "Cloud Foundations" },
+    { issuer: "NVIDIA DLI", name: "Building Transformer-Based Natural Language Processing Applications" },
+    { issuer: "NVIDIA DLI", name: "Applications of AI for Predictive Maintenance" },
     { issuer: "NVIDIA DLI", name: "Deep Learning Fundamentals" },
-    { issuer: "NVIDIA DLI", name: "Transformer NLP" },
     { issuer: "NVIDIA DLI", name: "Diffusion Models" },
-    { issuer: "NVIDIA DLI", name: "Predictive Maintenance AI" },
+    { issuer: "AWS Academy", name: "Cloud Foundations" },
+    { issuer: "American Red Cross", name: "Lifeguard Certificate" },
+    { issuer: "", name: "Simulink" },
   ],
 
   leadership: {
-    title: "Program Assistant — UTA Campus Recreation",
-    badge: "Employee of the Year 2026",
-    text: "Promoted twice. Ran game-day operations and trained and scheduled officials.",
+    title: "EXCEL UTA — Leadership Circle",
+    badge: "Leadership",
+    text: "Contributing to professional growth and mentorship within UTA's EXCEL leadership circle.",
+  },
+
+  /* ---------------------------------------------------------------
+     CAMPUS REC — UTA Campus Recreation + officiating.
+     start/end are "YYYY-MM" (used to draw the shift chart).
+     --------------------------------------------------------------- */
+  campusRec: {
+    org: "UTA Campus Recreation",
+    from: "2025-01",
+    to: "2026-05",
+    intro:
+      "Seventeen months, six roles and two promotions — from intramural official to running basketball and flag football as a Program Assistant.",
+    stats: [
+      ["06", "Roles"],
+      ["17", "Months"],
+      ["02", "Promotions"],
+      ["2026", "Employee of the Year"],
+    ],
+    roles: [
+      { short: "Program Assistant", title: "Program Assistant — Sports Programs", start: "2026-01", end: "2026-05", range: "Jan 2026 – May 2026", lead: true,
+        text: "Primarily basketball and flag football: game-day operations, referee organization and training, and scheduling — keeping everything running from tip-off to the final whistle." },
+      { short: "Supervisor", title: "Supervisor — Sports Programs", start: "2025-08", end: "2026-01", range: "Aug 2025 – Jan 2026",
+        text: "Assisted Program Assistants in overseeing intramural games and handled Sports Clubs for Campus Recreation." },
+      { short: "Lifeguard", title: "Lifeguard", start: "2025-06", end: "2025-12", range: "Jun 2025 – Dec 2025",
+        text: "Maintained a safe aquatic environment, responded to emergencies and performed water rescues when necessary." },
+      { short: "Orientation Ambassador", title: "Student Orientation Ambassador", start: "2025-06", end: "2025-08", range: "Jun 2025 – Aug 2025",
+        text: "Represented Campus Recreation at UTA's New Maverick Orientation as a panelist and orientation guide, supporting programming built on inclusion, health and community." },
+      { short: "Front Desk Associate", title: "Front Desk Associate — Maverick Activity Center", start: "2025-04", end: "2025-08", range: "Apr 2025 – Aug 2025",
+        text: "Supported building staff while working primarily with Sports Programs and Intramurals as a Senior Student Official." },
+      { short: "Intramural Official", title: "Intramural Official — Sports Programs", start: "2025-01", end: "2025-08", range: "Jan 2025 – Aug 2025",
+        text: "Senior student official across intramural sports — fair play, safety and smooth game flow through clear communication and quick decisions." },
+    ],
+    highlight: {
+      title: "NIRSA Region 4 Basketball Championship — Referee",
+      org: "NIRSA · hosted at UT Austin",
+      date: "2026-02",
+      range: "Feb 2026",
+      text: "Selected to represent UT Arlington based on my performance as an intramural official. Officiated alongside referees from universities across multiple states, was evaluated by experienced officials and recreational sports professionals, and was selected to officiate a men's quarterfinal.",
+    },
+    award: { title: "Employee of the Year", year: "2026", text: "UTA Campus Recreation · promoted twice" },
+    photo: null, // e.g. "sports/campus-rec-01" once added to _source/sports/
   },
 
   /* ---------------------------------------------------------------
@@ -331,7 +386,7 @@ const SITE = {
     { group: "Databases & Systems", code: "SYS", items: ["MySQL", "MongoDB", "Neo4j", "REST APIs", "gRPC", "Protocol Buffers", "Microservices", "Distributed systems", "Git", "Agile / Scrum"] },
     { group: "ML & Vision", code: "ML", items: ["PyTorch", "TensorFlow", "Keras", "scikit-learn", "TensorRT", "CUDA", "OpenCV", "Open3D", "pydicom"] },
     { group: "Languages", code: "LANG", items: ["Python", "SQL", "Java", "C++", "C#", "JavaScript", "TypeScript", "R"] },
-    { group: "Apps & Interfaces", code: "UI", items: ["PySide6 / Qt", "pyqtgraph", "PyInstaller", "Flask", "Spring Boot", "React", "Next.js", "Node.js"] },
+    { group: "Apps & Interfaces", code: "UI", items: ["PySide6 / Qt", "pyqtgraph", "PyInstaller", "Flask", "Spring Boot", "Maven", "React", "Next.js", "Node.js", "HTML / CSS"] },
   ],
 
   /* ---------------------------------------------------------------
@@ -341,8 +396,8 @@ const SITE = {
   interests: [
     { id: "space", code: "01", title: "Space", tag: "ORBIT", text: "Launches, astronomy and the engineering it takes to put hardware somewhere nothing can be fixed by hand.", photo: null },
     { id: "motorsport", code: "02", title: "Motorsport", tag: "STAGE", text: "JDM, rally and touge. Machines tuned to the limit, and the telemetry that tells you where the limit is.", photo: null },
-    { id: "basketball", code: "03", title: "Basketball", tag: "COURT", text: "Reading the floor and competing every possession — and running game days and training officials for UTA Campus Recreation.", photo: null },
-    { id: "train", code: "04", title: "Run / Train", tag: "SPLIT", text: "Running and lifting: consistent reps, honest logs, slow compounding progress.", photo: null },
+    { id: "basketball", code: "03", title: "Basketball", tag: "COURT", text: "From intramural official to refereeing a NIRSA Region 4 championship quarterfinal — and running basketball and flag football game days for UTA Campus Rec.", photo: null },
+    { id: "train", code: "04", title: "Run / Train", tag: "SPLIT", text: "Running and lifting: consistent reps, honest logs, slow compounding progress. Red Cross–certified lifeguard.", photo: null },
   ],
 
   // Other public repos, listed small so the curated set stays focused.

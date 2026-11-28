@@ -259,16 +259,70 @@
 
     const box = $("#creds");
     if (!box) return;
-    const certs = (S.certifications || []).map((c) => `<li><span>${esc(c.issuer)}</span>${esc(c.name)}</li>`).join("");
+    const edu = (S.education || []).map((e) =>
+      `<li><span>${esc(e.range)}</span><b>${esc(e.degree)}</b>${esc(e.school)}${e.detail ? `<small>${esc(e.detail)}</small>` : ""}</li>`).join("");
+    const certs = (S.certifications || []).map((c) => `<li><span>${esc(c.issuer || "Certification")}</span>${esc(c.name)}</li>`).join("");
     const L = S.leadership;
-    box.innerHTML = (certs ? `<div class="creds__card reveal"><p class="card__label">Certifications</p><ul class="creds__list">${certs}</ul></div>` : "") +
-      (L ? `<div class="creds__card creds__card--lead reveal"><p class="card__label">Leadership</p><p class="creds__badge">${esc(L.badge)}</p><h3>${esc(L.title)}</h3><p>${esc(L.text)}</p></div>` : "");
+    box.innerHTML =
+      (edu ? `<div class="creds__card creds__card--edu reveal"><p class="card__label">Education</p><ul class="edu__list">${edu}</ul></div>` : "") +
+      (certs ? `<div class="creds__card creds__card--certs reveal"><p class="card__label">Certifications</p><ul class="creds__list">${certs}</ul></div>` : "") +
+      (L ? `<div class="creds__card creds__card--lead reveal"><p class="card__label">Leadership</p><h3>${esc(L.title)}</h3><p>${esc(L.text)}</p></div>` : "");
+  }
+
+  /* ---------------------------- CAMPUS REC -------------------------- */
+  function renderCampusRec() {
+    const R = S.campusRec, sec = $("#campus-rec");
+    if (!sec) return;
+    if (!R) { sec.remove(); $('a[href="#campus-rec"]') && $('a[href="#campus-rec"]').remove(); return; }
+    $("#rec-intro").textContent = R.intro;
+    $("#rec-stats").innerHTML = R.stats.map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+
+    // Shift chart: one row per role across the months in [from, to].
+    const ym = (x) => { const [y, m] = x.split("-").map(Number); return y * 12 + (m - 1); };
+    const m0 = ym(R.from), n = ym(R.to) - m0 + 1, MON = "JFMAMJJASOND";
+    const gantt = $("#rec-gantt");
+    gantt.style.setProperty("--n", n);
+    const head = Array.from({ length: n }, (_, i) => {
+      const t = m0 + i, y = Math.floor(t / 12), m = t % 12, first = m === 0 || i === 0;
+      return `<span class="gantt__m" style="grid-column:${i + 2}">${first ? `<b>${y}</b>` : ""}${MON[m]}</span>`;
+    }).join("");
+    const rows = R.roles.slice().reverse().map((r, i) => {
+      const a = ym(r.start) - m0, b = ym(r.end) - m0;
+      return `<div class="gantt__row"><span class="gantt__label">${esc(r.short)}</span><span class="gantt__bar${r.lead ? " is-lead" : ""}" style="grid-column:${a + 2} / ${b + 3};transition-delay:${i * 90}ms"></span></div>`;
+    }).join("");
+    const H = R.highlight;
+    const flag = H && H.date ? `<div class="gantt__row"><span class="gantt__label">NIRSA Region 4</span><span class="gantt__flag" style="grid-column:${ym(H.date) - m0 + 2}"></span></div>` : "";
+    gantt.innerHTML = `<div class="gantt__head"><span class="gantt__label">Role</span>${head}</div>${rows}${flag}`;
+
+    const photo = imgTag(R.photo, "Campus Recreation", { sizes: "(max-width: 900px) 100vw, 400px" });
+    $("#rec-feature").innerHTML =
+      (H ? `<article class="rec-hl reveal">
+          <div class="rec-hl__body">
+            <p class="card__label">Highlight · ${esc(H.range)}</p>
+            <h3>${esc(H.title)}</h3>
+            <p class="rec-hl__org">${esc(H.org)}</p>
+            <p>${esc(H.text)}</p>
+          </div>
+          <div class="rec-hl__art">${photo || ART.basketball.replace("SHOT CHART · ARC 7.24 M", "NIRSA REGION 4 · MEN&#39;S QF")}</div>
+        </article>` : "") +
+      (R.award ? `<article class="rec-award reveal">
+          <p class="card__label">Award</p>
+          <p class="rec-award__year" aria-hidden="true">${esc(R.award.year)}</p>
+          <h3>${esc(R.award.title)} ${esc(R.award.year)}</h3>
+          <p>${esc(R.award.text)}</p>
+        </article>` : "");
+
+    $("#rec-roles").innerHTML = R.roles.map((r, i) => `<article class="rec-role reveal${r.lead ? " is-lead" : ""}">
+        <div class="rec-role__meta"><b>#${pad(R.roles.length - i)}</b><span>${esc(r.range)}</span></div>
+        <h3>${esc(r.title)}</h3>
+        <p>${esc(r.text)}</p>
+      </article>`).join("");
   }
 
   /* ------------------------------ STACK ----------------------------- */
   function renderStack() {
     $("#spec").innerHTML =
-      `<div class="spec__summary"><span><b>${pad(allTools.length)}</b>tools in use</span><span><b>${pad(S.stack.length)}</b>systems</span><span><b>${pad(S.timeline.filter((t) => t.type !== "education").length)}</b>roles</span></div>` +
+      `<div class="spec__summary"><span><b>${pad(allTools.length)}</b>tools in use</span><span><b>${pad(S.stack.length)}</b>systems</span><span><b>${pad(S.timeline.length)}</b>engineering roles</span></div>` +
       S.stack.map((g) => `<div class="spec__row reveal">
         <div class="spec__key"><span class="spec__code">${esc(g.code)}</span><span class="spec__name">${esc(g.group)}</span><span class="spec__count">${pad(g.items.length)}</span></div>
         <div class="spec__items"><ul class="chips" aria-label="${esc(g.group)}">${g.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
@@ -576,6 +630,7 @@
   const commands = [
     ["Navigate", "Go to Projects", "→", go("work")],
     ["Navigate", "Go to Timeline", "→", go("timeline")],
+    ["Navigate", "Go to Campus Rec", "→", go("campus-rec")],
     ["Navigate", "Go to Tech Stack", "→", go("stack")],
     ["Navigate", "Go to About", "→", go("about")],
     ["Navigate", "Go to Beyond the Code", "→", go("beyond")],
@@ -661,6 +716,7 @@
   renderHero();
   renderProjects();
   renderTimeline();
+  renderCampusRec();
   renderStack();
   renderAbout();
   renderInterests();
